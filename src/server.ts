@@ -17,7 +17,11 @@ async function connectDB() {
 
 connectDB()
 
+// Instancia de express
 const server = express()
+
+// Leer datos del formulario
+server.use(express.json())
 
 server.use('/api/products', router)
 
