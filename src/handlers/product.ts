@@ -15,7 +15,7 @@ export const getProducts = async (req : Request, res : Response) => {
   }
 }
 
-export const getProductById = async (req: Request, res : Response) => {
+export const getProductById = async (req: Request<{ id: string }>, res: Response) => {
   try {
     const { id } = req.params
     const product = await Product.findByPk(id)
@@ -38,7 +38,7 @@ export const createProduct = async (req : Request, res : Response) => {
 
 }
 
-export const updateProduct = async (req : Request, res : Response) => {
+export const updateProduct = async (req: Request<{ id: string }>, res: Response) => {
   const { id } = req.params
   const product = await Product.findByPk(id)
   if(!product) {
@@ -51,7 +51,7 @@ export const updateProduct = async (req : Request, res : Response) => {
   res.json({data: product})
 }
 
-export const updateAvailability = async (req : Request, res : Response) => {
+export const updateAvailability = async (req: Request<{ id: string }>, res: Response) => {
   const { id } = req.params
   const product = await Product.findByPk(id)
   if(!product) {
@@ -64,7 +64,7 @@ export const updateAvailability = async (req : Request, res : Response) => {
   res.json({data: product})
 }
 
-export const deleteProduct = async (req : Request, res : Response) => {
+export const deleteProduct = async (req: Request<{ id: string }>, res: Response) => {
   const { id } = req.params
   const product = await Product.findByPk(id)
   if(!product) {
