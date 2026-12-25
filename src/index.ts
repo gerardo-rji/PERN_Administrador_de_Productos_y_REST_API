@@ -3,7 +3,7 @@ import server from "./server";
 import db from "./config/db";
 
 // Conectar a base de datos
-async function connectDB() {
+export async function connectDB() {
   try {
     await db.authenticate()
     await db.sync()
