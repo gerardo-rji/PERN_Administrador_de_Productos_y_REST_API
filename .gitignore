@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 .env
+
+coverage/
+.nyc_output/
+*.lcov
